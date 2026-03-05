@@ -17,6 +17,7 @@ const publicLinks = [
 
 const jobSeekerLinks = [
   { href: "/dashboard", label: "Dashboard" },
+  { href: "/prep", label: "Prep" },
   { href: "/news", label: "News" },
   { href: "/#features", label: "Features" },
   { href: "/#how-it-works", label: "How It Works" },

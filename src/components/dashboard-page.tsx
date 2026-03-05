@@ -233,15 +233,25 @@ export function DashboardPage() {
                 </p>
 
                 <div className="mt-8">
-                  <button
-                    onClick={() => setShowModal(true)}
-                    className="inline-flex w-full items-center justify-center rounded-xl bg-blue-600 px-6 py-4 text-base font-bold text-white shadow-lg shadow-blue-500/30 transition hover:bg-blue-700 hover:shadow-blue-500/40 md:w-auto"
-                  >
-                    View Parsed Data & Results
-                    <svg className="ml-2 h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                    </svg>
-                  </button>
+                  <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-center">
+                    <button
+                      onClick={() => setShowModal(true)}
+                      className="inline-flex w-full items-center justify-center rounded-xl bg-blue-600 px-6 py-4 text-base font-bold text-white shadow-lg shadow-blue-500/30 transition hover:bg-blue-700 hover:shadow-blue-500/40 md:w-auto"
+                    >
+                      View Parsed Data & Results
+                      <svg className="ml-2 h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                      </svg>
+                    </button>
+                    {uploadedResume && (
+                      <Link
+                        href={`/knowledge-graph?resumeId=${encodeURIComponent(uploadedResume.id)}&userId=demo_user`}
+                        className="inline-flex w-full items-center justify-center rounded-xl border border-blue-200 bg-white px-6 py-4 text-base font-bold text-blue-700 shadow-sm transition hover:bg-blue-50 md:w-auto"
+                      >
+                        Open Knowledge Graph
+                      </Link>
+                    )}
+                  </div>
                 </div>
               </div>
 
@@ -275,6 +285,7 @@ export function DashboardPage() {
               <ResumePreviewModal 
                 isOpen={showModal} 
                 onClose={() => setShowModal(false)} 
+                resumeId={uploadedResume?.id}
                 data={parsedResults} 
               />
             </div>

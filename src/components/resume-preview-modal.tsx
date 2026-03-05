@@ -1,19 +1,21 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import type { ParsedResumeData, AIAnalysis } from "@/lib/db/types";
 import { JobMatchingWizard } from "./job-matching-wizard";
 
 interface ResumePreviewModalProps {
   isOpen: boolean;
   onClose: () => void;
+  resumeId?: string | null;
   data: {
     parsedData: ParsedResumeData;
     aiAnalysis: AIAnalysis;
   } | null;
 }
 
-export function ResumePreviewModal({ isOpen, onClose, data }: ResumePreviewModalProps) {
+export function ResumePreviewModal({ isOpen, onClose, resumeId, data }: ResumePreviewModalProps) {
   const modalRef = useRef<HTMLDivElement>(null);
   const [showRolesModal, setShowRolesModal] = useState(false);
   const [selectedRole, setSelectedRole] = useState<string | null>(null);
@@ -232,15 +234,22 @@ export function ResumePreviewModal({ isOpen, onClose, data }: ResumePreviewModal
           >
             Close Preview
           </button>
-          <button
-            onClick={() => {
-              // TODO: Implement navigation to full dashboard or job matching
-              onClose();
-            }}
-            className="rounded-lg bg-[var(--primary)] px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 shadow-sm shadow-blue-500/20"
-          >
-            Continue to Dashboard
-          </button>
+          {resumeId ? (
+            <Link
+              href={`/knowledge-graph?resumeId=${encodeURIComponent(resumeId)}&userId=demo_user`}
+              className="rounded-lg bg-[var(--primary)] px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 shadow-sm shadow-blue-500/20"
+            >
+              View Knowledge Graph
+            </Link>
+          ) : (
+            <button
+              type="button"
+              disabled
+              className="rounded-lg border border-slate-200 bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-400"
+            >
+              View Knowledge Graph
+            </button>
+          )}
         </div>
       </div>
 
